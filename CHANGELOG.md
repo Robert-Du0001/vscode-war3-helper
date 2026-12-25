@@ -1,0 +1,10 @@
+# 变更日志
+
+## [0.1.0] - 2026-12-25
+
+### 新增
+
+- 内置中文 JASS Lua 提示库（`common`、`blizzard`、`japi`、`ydwe`、`console`、`runtime`），依赖 `sumneko.lua` 并在首次启用时一次性注册到用户级 `Lua.workspace.library`。
+- 集成 `w2l` 解包/打包、War3 测试启动与 KKWE 编辑器打开，提供命令面板、快捷键、状态栏按钮与 VS Code 任务。
+- 本地 `w2l.exe` / `YDWEConfig.exe` / `KKWE.exe` 路径首次使用时弹窗选择并保存到用户设置，地图与 LNI 目录自动识别。
+- 新增扩展图标、`README.md` 与开源仓库地址声明。

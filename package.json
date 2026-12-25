@@ -1,0 +1,157 @@
+{
+  "name": "war3-helper",
+  "displayName": "War3 KKWE Helper",
+  "description": "KKWE 地图解包/打包/启动测试, 内置中文 JASS Lua 提示库",
+  "version": "0.1.0",
+  "publisher": "yiwenshi",
+  "icon": "images/icon.jpg",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Robert-Du0001/vscode-war3-helper"
+  },
+  "homepage": "https://github.com/Robert-Du0001/vscode-war3-helper",
+  "bugs": {
+    "url": "https://github.com/Robert-Du0001/vscode-war3-helper/issues"
+  },
+  "extensionDependencies": [
+    "sumneko.lua"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "war3Helper.lni",
+        "title": "解包地图 (w2l lni)",
+        "category": "War3"
+      },
+      {
+        "command": "war3Helper.obj",
+        "title": "打包地图 (w2l obj)",
+        "category": "War3"
+      },
+      {
+        "command": "war3Helper.test",
+        "title": "打包并启动测试地图",
+        "category": "War3"
+      },
+      {
+        "command": "war3Helper.run",
+        "title": "直接启动测试地图",
+        "category": "War3"
+      },
+      {
+        "command": "war3Helper.edit",
+        "title": "用 KKWE 编辑器打开地图",
+        "category": "War3"
+      },
+      {
+        "command": "war3Helper.registerLuaLibrary",
+        "title": "重新注册 JASS Lua 提示库",
+        "category": "War3"
+      }
+    ],
+    "configuration": {
+      "title": "War3 Helper",
+      "properties": {
+        "war3Helper.w2lPath": {
+          "type": "string",
+          "default": "",
+          "description": "w2l.exe 路径; 留空时首次使用弹窗选择并保存到用户设置"
+        },
+        "war3Helper.configPath": {
+          "type": "string",
+          "default": "",
+          "description": "YDWEConfig.exe 路径 (用于 -launchwar3 启动测试地图); 留空时首次使用弹窗选择并保存到用户设置"
+        },
+        "war3Helper.editorPath": {
+          "type": "string",
+          "default": "",
+          "description": "KKWE.exe 路径 (用于 -loadfile 打开地图编辑器); 留空时首次使用弹窗选择并保存到用户设置"
+        },
+        "war3Helper.mapFile": {
+          "type": "string",
+          "default": "",
+          "description": "地图 .w3x 路径; 留空则自动查找工作区根目录下第一个 .w3x"
+        },
+        "war3Helper.lniDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "LNI 解包目录; 留空则使用与 .w3x 同名的目录"
+        },
+        "war3Helper.injectLuaLibrary": {
+          "type": "boolean",
+          "default": true,
+          "description": "激活时自动把内置 JASS 中文提示库加入 Lua.workspace.library"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "war3Helper.lni",
+        "key": "ctrl+alt+l",
+        "when": "workspaceFolderCount != 0"
+      },
+      {
+        "command": "war3Helper.obj",
+        "key": "ctrl+alt+b",
+        "when": "workspaceFolderCount != 0"
+      },
+      {
+        "command": "war3Helper.test",
+        "key": "ctrl+alt+t",
+        "when": "workspaceFolderCount != 0"
+      },
+      {
+        "command": "war3Helper.run",
+        "key": "ctrl+alt+r",
+        "when": "workspaceFolderCount != 0"
+      },
+      {
+        "command": "war3Helper.edit",
+        "key": "ctrl+alt+e",
+        "when": "workspaceFolderCount != 0"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "war3Helper",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "lni",
+              "obj",
+              "test",
+              "run",
+              "edit",
+              "registerLuaLibrary"
+            ],
+            "description": "要执行的 War3 Helper 动作"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc --watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^6.0.3"
+  }
+}
