@@ -1675,7 +1675,7 @@ function blizzard.TriggerRegisterLeaveRectSimple(trig, r) end
 ---两单位（之间的）距离变化事件
 ---@param trig trigger
 ---@param whichUnit unit
----@param condition boolexpr
+---@param condition boolexpr|nil
 ---@param range number
 ---@return event
 function blizzard.TriggerRegisterDistanceBetweenUnits(trig, whichUnit, condition, range) end
@@ -3209,7 +3209,7 @@ function blizzard.RandomItemInRectBJEnum() end
 ---随机选取指定区域的匹配物品（可指定条件表达式）
 ---Picks a random item from within a rect, matching a condition
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return item
 function blizzard.RandomItemInRectBJ(r, filter) end
 
@@ -3911,7 +3911,7 @@ function blizzard.RandomDestructableInRectBJEnum() end
 ---随机选取矩形区域满足条件表达式的可破坏物
 ---Picks a random destructable from within a rect, matching a condition
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return destructable
 function blizzard.RandomDestructableInRectBJ(r, filter) end
 
@@ -4105,14 +4105,14 @@ function blizzard.ForcePickRandomPlayer(whichForce) end
 
 ---选取矩形区域内所有单位触发器动作
 ---@param whichPlayer player
----@param enumFilter boolexpr
+---@param enumFilter boolexpr|nil
 ---@param enumAction fun()
 function blizzard.EnumUnitsSelected(whichPlayer, enumFilter, enumAction) end
 
 ---选取矩形区域内所有单位（可指定条件表达式）
 ---会创建单位组，用完请注意排泄
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return group
 function blizzard.GetUnitsInRectMatching(r, filter) end
 
@@ -4137,7 +4137,7 @@ function blizzard.GetUnitsInRectOfPlayer(r, whichPlayer) end
 ---会创建单位组，用完请注意排泄
 ---@param radius number
 ---@param whichLocation location
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return group
 function blizzard.GetUnitsInRangeOfLocMatching(radius, whichLocation, filter) end
 
@@ -4161,7 +4161,7 @@ function blizzard.GetUnitsOfTypeIdAll(unitid) end
 ---选取玩家拥有的单位（可指定条件表达式），并以单位组形式返回
 ---会创建单位组，用完请注意排泄
 ---@param whichPlayer player
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return group
 function blizzard.GetUnitsOfPlayerMatching(whichPlayer, filter) end
 
@@ -4218,7 +4218,7 @@ function blizzard.GetPlayersAllies(whichPlayer) end
 function blizzard.GetPlayersEnemies(whichPlayer) end
 
 ---获取选取玩家匹配的玩家组（可指定条件表达式）
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return force
 function blizzard.GetPlayersMatching(filter) end
 

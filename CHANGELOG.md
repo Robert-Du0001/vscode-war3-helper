@@ -1,5 +1,12 @@
 # 变更日志
 
+## [0.1.2] - 2026-12-28
+
+### 修复
+
+- 兼容可传 `null` 的 `boolexpr` 过滤/条件参数（共 29 处，如 `TriggerRegisterPlayerUnitEvent` 的 `filter`），消除传 `nil` 时的类型警告；末尾参数标为 `boolexpr?`，中间参数标为 `boolexpr|nil`。
+- 补充 `ConvertPlayerState` 的整数取值说明注释。
+
 ## [0.1.1] - 2026-12-28
 
 ### 新增

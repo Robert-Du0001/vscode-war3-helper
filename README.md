@@ -19,7 +19,7 @@
 ## 安装
 
 - 在 VS Code 扩展市场搜索 `War3 KKWE Helper` 安装；
-- 或从仓库 releases 下载 `.vsix`：`code --install-extension war3-helper-0.1.1.vsix`；
+- 或从仓库 releases 下载 `.vsix`：`code --install-extension war3-helper-0.1.2.vsix`；
 - 或从源码构建：`npm install && npx @vscode/vsce package`。
 
 ## 快速开始

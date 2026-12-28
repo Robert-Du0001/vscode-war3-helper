@@ -2,7 +2,7 @@
   "name": "war3-helper",
   "displayName": "War3 KKWE Helper",
   "description": "KKWE 地图解包/打包/启动测试, 内置中文 JASS Lua 提示库",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "yiwenshi",
   "icon": "images/icon.jpg",
   "engines": {

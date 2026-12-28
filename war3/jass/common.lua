@@ -3896,6 +3896,12 @@ function common.ConvertFGameState(i) end
 
 ---转换整数成玩家状态
 ---@param i number
+--- - 1：玩家当前黄金
+--- - 2：玩家当前木材
+--- - 3：英雄复活令牌数量
+--- - 4：当前人口上限
+--- - 5：当前人口消耗
+--- - 6：人口上限允许达到的最大值
 ---@return playerstate
 function common.ConvertPlayerState(i) end
 
@@ -5088,14 +5094,14 @@ function common.BlzGroupUnitAt(whichGroup, index) end
 ---说明: param filter 条件表达式，在AI脚本中不可以，请传null
 ---@param whichGroup group
 ---@param unitname string
----@param filter boolexpr
+---@param filter boolexpr?
 function common.GroupEnumUnitsOfType(whichGroup, unitname, filter) end
 
 ---将指定玩家的单位加入单位组
 ---说明: param filter 条件表达式，在AI脚本中不可以，请传null
 ---@param whichGroup group
 ---@param whichPlayer player
----@param filter boolexpr
+---@param filter boolexpr?
 function common.GroupEnumUnitsOfPlayer(whichGroup, whichPlayer, filter) end
 
 ---将指定单位名称的单位加入单位组，同时指定添加单位的数量上限
@@ -5104,7 +5110,7 @@ function common.GroupEnumUnitsOfPlayer(whichGroup, whichPlayer, filter) end
 ---说明: param countLimit 数量上限
 ---@param whichGroup group
 ---@param unitname string
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param countLimit number
 function common.GroupEnumUnitsOfTypeCounted(whichGroup, unitname, filter, countLimit) end
 
@@ -5112,7 +5118,7 @@ function common.GroupEnumUnitsOfTypeCounted(whichGroup, unitname, filter, countL
 ---说明: param filter 条件表达式，在AI脚本中不可以，请传null
 ---@param whichGroup group
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr?
 function common.GroupEnumUnitsInRect(whichGroup, r, filter) end
 
 ---将指定矩形区域内的单位加入单位组，同时指定添加单位的数量上限
@@ -5120,7 +5126,7 @@ function common.GroupEnumUnitsInRect(whichGroup, r, filter) end
 ---说明: param countLimit 数量上限
 ---@param whichGroup group
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param countLimit number
 function common.GroupEnumUnitsInRectCounted(whichGroup, r, filter, countLimit) end
 
@@ -5130,7 +5136,7 @@ function common.GroupEnumUnitsInRectCounted(whichGroup, r, filter, countLimit) e
 ---@param x number
 ---@param y number
 ---@param radius number
----@param filter boolexpr
+---@param filter boolexpr?
 function common.GroupEnumUnitsInRange(whichGroup, x, y, radius, filter) end
 
 ---将指定圆形范围内的单位添加到单位组(指定圆心坐标)
@@ -5138,7 +5144,7 @@ function common.GroupEnumUnitsInRange(whichGroup, x, y, radius, filter) end
 ---@param whichGroup group
 ---@param whichLocation location
 ---@param radius number
----@param filter boolexpr
+---@param filter boolexpr?
 function common.GroupEnumUnitsInRangeOfLoc(whichGroup, whichLocation, radius, filter) end
 
 ---【弃用】将指定圆形范围内的单位添加到单位组(指定圆心坐标)，同时指定添加单位的数量上限
@@ -5149,7 +5155,7 @@ function common.GroupEnumUnitsInRangeOfLoc(whichGroup, whichLocation, radius, fi
 ---@param x number
 ---@param y number
 ---@param radius number
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param countLimit number
 function common.GroupEnumUnitsInRangeCounted(whichGroup, x, y, radius, filter, countLimit) end
 
@@ -5160,7 +5166,7 @@ function common.GroupEnumUnitsInRangeCounted(whichGroup, x, y, radius, filter, c
 ---@param whichGroup group
 ---@param whichLocation location
 ---@param radius number
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param countLimit number
 function common.GroupEnumUnitsInRangeOfLocCounted(whichGroup, whichLocation, radius, filter, countLimit) end
 
@@ -5168,7 +5174,7 @@ function common.GroupEnumUnitsInRangeOfLocCounted(whichGroup, whichLocation, rad
 ---说明: param filter 条件表达式，在AI脚本中不可以，请传null
 ---@param whichGroup group
 ---@param whichPlayer player
----@param filter boolexpr
+---@param filter boolexpr?
 function common.GroupEnumUnitsSelected(whichGroup, whichPlayer, filter) end
 
 ---发布(单位组)命令(无目标)
@@ -5279,26 +5285,26 @@ function common.ForceClear(whichForce) end
 
 ---匹配玩家组(指定条件表达式)
 ---@param whichForce force
----@param filter boolexpr
+---@param filter boolexpr?
 function common.ForceEnumPlayers(whichForce, filter) end
 
 ---在指定的玩家组中匹配玩家(指定匹配的玩家数量)
 ---说明: param countLimit 匹配的玩家数量上限
 ---@param whichForce force
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param countLimit number
 function common.ForceEnumPlayersCounted(whichForce, filter, countLimit) end
 
 ---在指定玩家组中匹配指定玩家的盟友
 ---@param whichForce force
 ---@param whichPlayer player
----@param filter boolexpr
+---@param filter boolexpr?
 function common.ForceEnumAllies(whichForce, whichPlayer, filter) end
 
 ---在指定玩家组中匹配指定玩家的敌人
 ---@param whichForce force
 ---@param whichPlayer player
----@param filter boolexpr
+---@param filter boolexpr?
 function common.ForceEnumEnemies(whichForce, whichPlayer, filter) end
 
 ---选取指定玩家组(的所有玩家)做动作(单个动作)
@@ -5715,7 +5721,7 @@ function common.GetWinningPlayer() end
 ---触发器登记单位进入不规则区域事件(可指定条件表达式) [R]
 ---@param whichTrigger trigger
 ---@param whichRegion region
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return event
 function common.TriggerRegisterEnterRegion(whichTrigger, whichRegion, filter) end
 
@@ -5733,7 +5739,7 @@ function common.GetEnteringUnit() end
 ---EVENT_GAME_LEAVE_REGION
 ---@param whichTrigger trigger
 ---@param whichRegion region
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return event
 function common.TriggerRegisterLeaveRegion(whichTrigger, whichRegion, filter) end
 
@@ -5846,7 +5852,7 @@ function common.GetTriggerPlayer() end
 ---@param whichTrigger trigger
 ---@param whichPlayer player
 ---@param whichPlayerUnitEvent playerunitevent
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return event
 function common.TriggerRegisterPlayerUnitEvent(whichTrigger, whichPlayer, whichPlayerUnitEvent, filter) end
 
@@ -6303,7 +6309,7 @@ function common.GetEventDetectingPlayer() end
 ---@param whichTrigger trigger
 ---@param whichUnit unit
 ---@param whichEvent unitevent
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return event
 function common.TriggerRegisterFilterUnitEvent(whichTrigger, whichUnit, whichEvent, filter) end
 
@@ -6317,7 +6323,7 @@ function common.GetEventTargetUnit() end
 ---@param whichTrigger trigger
 ---@param whichUnit unit
 ---@param range number
----@param filter boolexpr
+---@param filter boolexpr?
 ---@return event
 function common.TriggerRegisterUnitInRange(whichTrigger, whichUnit, range, filter) end
 
@@ -6515,7 +6521,7 @@ function common.IsDestructableInvulnerable(d) end
 
 ---选取指定区域(filter可附带条件表达式)的可破坏物执行指定动作(actionFunc可指定动作)
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param actionFunc fun()
 function common.EnumDestructablesInRect(r, filter, actionFunc) end
 
@@ -6764,7 +6770,7 @@ function common.IsItemIdPawnable(itemId) end
 ---说明: param filter条件表达式
 ---说明: param actionFunc动作
 ---@param r rect
----@param filter boolexpr
+---@param filter boolexpr|nil
 ---@param actionFunc fun()
 function common.EnumItemsInRect(r, filter, actionFunc) end
 
