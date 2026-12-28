@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "War3 INI Double-Dash Comment",
+  "scopeName": "source.ini.war3-comment-injection",
+  "injectionSelector": "L:source.ini",
+  "patterns": [
+    {
+      "name": "comment.line.double-dash.ini",
+      "match": "^\\s*--.*$"
+    }
+  ]
+}

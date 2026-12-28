@@ -9,6 +9,7 @@
 - **中文 JASS Lua 提示库**：内置 `war3/jass/` 下 6 份 LuaCATS 声明文件（`common`、`blizzard`、`japi`、`ydwe`、`console`、`runtime`），提供 `require "jass.common"` 等模块的补全、参数提示、中文悬停与跳转定义。全部为 `---@meta` 声明，不进地图、不影响运行时。
 - **地图工作流**：`lni` 解包、`obj` 打包、打包并启动测试、直接启动测试、用 KKWE 编辑器打开地图。
 - **零侵入配置**：提示库首次启用时一次性写入用户级 `Lua.workspace.library`，不创建或修改项目的 `.vscode/settings.json`；本地 exe 路径首次使用时弹窗选择并记住。
+- **War3 INI 注释高亮**：向内置 INI 语法注入 `--` 行注释识别，让 `unit.ini` 等地图表中的 `-- 注释` 按主题注释色显示。
 
 ## 前置条件
 
@@ -18,7 +19,7 @@
 ## 安装
 
 - 在 VS Code 扩展市场搜索 `War3 KKWE Helper` 安装；
-- 或从仓库 releases 下载 `.vsix`：`code --install-extension war3-helper-0.1.0.vsix`；
+- 或从仓库 releases 下载 `.vsix`：`code --install-extension war3-helper-0.1.1.vsix`；
 - 或从源码构建：`npm install && npx @vscode/vsce package`。
 
 ## 快速开始

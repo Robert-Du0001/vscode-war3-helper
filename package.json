@@ -2,7 +2,7 @@
   "name": "war3-helper",
   "displayName": "War3 KKWE Helper",
   "description": "KKWE 地图解包/打包/启动测试, 内置中文 JASS Lua 提示库",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "yiwenshi",
   "icon": "images/icon.jpg",
   "engines": {
@@ -94,6 +94,15 @@
         }
       }
     },
+    "grammars": [
+      {
+        "scopeName": "source.ini.war3-comment-injection",
+        "path": "./syntaxes/war3-ini.tmLanguage.json",
+        "injectTo": [
+          "source.ini"
+        ]
+      }
+    ],
     "keybindings": [
       {
         "command": "war3Helper.lni",
